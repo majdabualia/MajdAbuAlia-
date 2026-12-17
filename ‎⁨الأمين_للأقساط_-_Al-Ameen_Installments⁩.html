@@ -1,0 +1,2472 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الأمين للأقساط | اختر جهازك المفضل وقسطه على راحتك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #07111F;
+      --bg-main: #0B192C;
+      --bg-card: #112240;
+      --bg-card-hover: #152B4F;
+      --border: #1E3A5F;
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --gold: #D4AF37;
+      --gold-light: #F0D264;
+      --gold-dim: rgba(212, 175, 55, 0.14);
+      --emerald: #10B981;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --text-white: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-soft: #CBD5E1;
+      --danger: #EF4444;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.55);
+      --font: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background: radial-gradient(circle at top right, #102542 0%, var(--bg-deep) 45%, #050C17 100%);
+      color: var(--text-white);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding-bottom: 84px;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: var(--font);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ========== Sticky Header ========== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(7, 17, 31, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-text h1 {
+      font-size: 1.12rem;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      color: var(--text-white);
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.72rem;
+      color: var(--gold);
+      font-weight: 700;
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #E5C158 0%, #D4AF37 50%, #B88F22 100%);
+      color: #07111F;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 9px 16px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.25);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold:active {
+      transform: scale(0.97);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-white);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 9px 16px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+      color: var(--gold-light);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 10px 18px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-emerald:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      transition: all 0.2s ease;
+    }
+
+    .menu-toggle:hover {
+      border-color: var(--gold);
+      background: var(--bg-card-hover);
+    }
+
+    /* Dropdown Menu */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 8, 16, 0.72);
+      z-index: 120;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 280px;
+      max-width: 85vw;
+      height: 100vh;
+      background: var(--bg-main);
+      border-right: 1px solid var(--border);
+      z-index: 130;
+      padding: 20px;
+      transform: translateX(-105%);
+      transition: transform 0.26s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .nav-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-link {
+      text-align: right;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text-soft);
+      transition: all 0.18s ease;
+    }
+
+    .drawer-link:hover {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    /* ========== Views / Tabs ========== */
+    .view-section {
+      display: none;
+      animation: fadeIn 0.28s ease;
+      padding-top: 24px;
+      padding-bottom: 32px;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========== Hero Section ========== */
+    .hero-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 24px;
+    }
+
+    .hero-head h2 {
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--text-white);
+      margin-bottom: 10px;
+    }
+
+    .hero-head h2 span {
+      color: var(--gold);
+    }
+
+    .hero-head p {
+      font-size: clamp(0.95rem, 2.2vw, 1.12rem);
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .featured-banner {
+      background: linear-gradient(135deg, #0D203C 0%, #112240 55%, #091526 100%);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow), 0 0 0 1px rgba(212, 175, 55, 0.08) inset;
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .featured-banner::before {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.16), transparent 70%);
+      top: -90px;
+      left: -60px;
+      pointer-events: none;
+    }
+
+    .banner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      background: var(--gold-dim);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .banner-title {
+      font-size: clamp(1.6rem, 3.6vw, 2.3rem);
+      font-weight: 900;
+      color: var(--text-white);
+      line-height: 1.2;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .banner-spec {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin: 6px 0 14px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .banner-price-box {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      background: rgba(7, 17, 31, 0.7);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .banner-price-box .label {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+    }
+
+    .banner-price-box .val {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--emerald);
+      direction: ltr;
+    }
+
+    .banner-price-box .unit {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .color-row {
+      margin-bottom: 18px;
+    }
+
+    .color-label {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .color-label strong {
+      color: var(--gold-light);
+    }
+
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      align-items: center;
+    }
+
+    .swatch-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      position: relative;
+    }
+
+    .swatch-btn:hover {
+      transform: scale(1.14);
+    }
+
+    .swatch-btn.active {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 4px var(--gold);
+      border-color: #FFFFFF;
+    }
+
+    .banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .banner-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+    }
+
+    .banner-visual svg {
+      width: 195px;
+      height: 240px;
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55));
+      transition: transform 0.3s ease;
+    }
+
+    .banner-visual svg:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    /* ========== 2x2 Features Grid ========== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .feature-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+      background: var(--bg-card-hover);
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--gold-dim);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feature-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-white);
+      margin-bottom: 2px;
+    }
+
+    .feature-card p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ========== Section Headers & Filters ========== */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 40px 0 18px;
+    }
+
+    .section-head .kicker {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      font-weight: 900;
+      color: var(--text-white);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      transition: all 0.18s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--gold);
+    }
+
+    .filter-pill.active {
+      background: var(--gold);
+      color: #07111F;
+      border-color: var(--gold);
+    }
+
+    /* ========== Devices Grid ========== */
+    .devices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .device-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: all 0.22s ease;
+      box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .device-card:hover {
+      border-color: rgba(212, 175, 55, 0.65);
+      transform: translateY(-3px);
+      background: var(--bg-card-hover);
+    }
+
+    .device-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .device-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .brand-tag.apple {
+      background: rgba(255, 255, 255, 0.1);
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .brand-tag.samsung {
+      background: rgba(59, 130, 246, 0.15);
+      color: #93C5FD;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .device-name {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--text-white);
+      direction: ltr;
+      text-align: right;
+      line-height: 1.3;
+    }
+
+    .device-spec {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      direction: ltr;
+      text-align: right;
+      margin-top: 2px;
+    }
+
+    .device-total {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-top: 8px;
+      font-weight: 700;
+    }
+
+    .device-total span {
+      color: var(--gold-light);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .device-img-box {
+      width: 112px;
+      height: 124px;
+      border-radius: 16px;
+      background: rgba(7, 17, 31, 0.65);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 6px;
+    }
+
+    .device-img-box svg {
+      width: 92px;
+      height: 108px;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+    }
+
+    .device-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .monthly-wrap .lbl {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .monthly-wrap .amt {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--emerald);
+      direction: ltr;
+    }
+
+    .card-btns {
+      display: flex;
+      gap: 7px;
+    }
+
+    .show-all-wrap {
+      text-align: center;
+      margin-top: 22px;
+    }
+
+    /* ========== Steps & FAQ ========== */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-weight: 900;
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .step-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .step-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .faq-item h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .faq-item p {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+    }
+
+    /* ========== Tracking & Order Panel ========== */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .panel-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      color: var(--text-white);
+    }
+
+    .panel-sub {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      margin-bottom: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-soft);
+    }
+
+    .input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-deep);
+      color: var(--text-white);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .input:focus {
+      border-color: var(--gold);
+    }
+
+    .input::placeholder {
+      color: #64748B;
+    }
+
+    .info-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .info-box {
+      background: rgba(7, 17, 31, 0.65);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .info-box h4 {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .info-box p {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+    }
+
+    .status-result {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 17, 31, 0.8);
+      border: 1px solid var(--emerald);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--emerald-dim);
+      color: #34D399;
+      border: 1px solid var(--emerald);
+    }
+
+    .status-meta {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.82rem;
+    }
+
+    .status-meta span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+    }
+
+    /* ========== Chat Box ========== */
+    .chat-box {
+      max-height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      margin: 12px 0;
+    }
+
+    .msg {
+      padding: 9px 13px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      max-width: 82%;
+      line-height: 1.5;
+    }
+
+    .msg.client {
+      align-self: flex-start;
+      background: var(--bg-card-hover);
+      border: 1px solid var(--border);
+      color: var(--text-white);
+    }
+
+    .msg.admin {
+      align-self: flex-end;
+      background: var(--gold-dim);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold-light);
+    }
+
+    .msg small {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* ========== Admin Portal ========== */
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .admin-order-card {
+      background: rgba(7, 17, 31, 0.75);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .admin-order-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .admin-dev-item {
+      background: rgba(7, 17, 31, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #FCA5A5;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+
+    /* ========== Footer ========== */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: rgba(5, 12, 23, 0.92);
+      padding: 32px 0 24px;
+      margin-top: 36px;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin: 16px 0;
+      font-size: 0.84rem;
+      color: var(--text-soft);
+      font-weight: 700;
+    }
+
+    .footer-links button:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .footer-note {
+      font-size: 0.76rem;
+      color: var(--gold);
+      margin-top: 4px;
+      font-weight: 700;
+    }
+
+    /* ========== Bottom Navigation ========== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 95;
+      background: rgba(7, 17, 31, 0.95);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 600px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 100%;
+    }
+
+    .bnav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.18s ease;
+    }
+
+    .bnav-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .bnav-btn.active {
+      color: var(--gold-light);
+    }
+
+    /* ========== Modals ========== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 8, 16, 0.82);
+      z-index: 150;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 480px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-soft);
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .calc-result-box {
+      background: var(--bg-deep);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin: 14px 0;
+    }
+
+    .calc-result-box .big {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--emerald);
+      direction: ltr;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #0F2942;
+      border: 1px solid var(--gold);
+      color: var(--text-white);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ========== Responsive ========== */
+    @media (max-width: 820px) {
+      .featured-banner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .banner-title, .banner-spec {
+        text-align: center;
+      }
+      .swatches, .banner-actions {
+        justify-content: center;
+      }
+      .devices-grid, .steps-grid, .info-cards-grid, .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .status-meta {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .brand-text h1 {
+        font-size: 0.98rem;
+      }
+      .btn-gold {
+        font-size: 0.78rem;
+        padding: 8px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" onclick="switchView('home')">
+        <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="شعار الأمين للأقساط">
+          <rect width="48" height="48" rx="14" fill="#112240" stroke="#D4AF37" stroke-width="2"/>
+          <path d="M24 9L36 14.5V23.5C36 31.2 30.8 36.8 24 39.5C17.2 36.8 12 31.2 12 23.5V14.5L24 9Z" fill="#0B192C" stroke="#D4AF37" stroke-width="2"/>
+          <path d="M19 24.5L22.5 28L30 19.5" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="brand-text">
+          <h1>الأمين للأقساط</h1>
+          <span>Al-Ameen Installments</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn-gold" onclick="switchView('devices')">اختر جهازك</button>
+        <button class="menu-toggle" onclick="toggleDrawer(true)" aria-label="القائمة">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Drawer (6 Options) -->
+  <div id="drawer-backdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
+  <aside id="nav-drawer" class="nav-drawer">
+    <div class="drawer-head">
+      <strong style="color: var(--gold-light); font-size: 1.05rem;">القائمة الرئيسية</strong>
+      <button class="modal-close" onclick="toggleDrawer(false)">✕</button>
+    </div>
+    <div class="drawer-links">
+      <button class="drawer-link" onclick="goFromDrawer('home')">1. الصفحة الرئيسية</button>
+      <button class="drawer-link" onclick="goFromDrawer('devices')">2. الأجهزة</button>
+      <button class="drawer-link" onclick="goFromDrawer('order')">3. تتبع الطلب</button>
+      <button class="drawer-link" onclick="scrollToSection('faq-section')">4. الأسئلة الشائعة</button>
+      <button class="drawer-link" onclick="openInfoModal('privacy')">5. الخصوصية</button>
+      <button class="drawer-link" onclick="openInfoModal('terms')">6. الشروط والأحكام</button>
+    </div>
+  </aside>
+
+  <main class="container">
+
+    <!-- ================= VIEW 1: HOME ================= -->
+    <section id="view-home" class="view-section active">
+      <div class="hero-head">
+        <h2>اختر <span>جهازك المفضل.</span></h2>
+        <p>وقسطه على راحتك. دفعة أولى اختيارية وأقساط حتى 36 شهر</p>
+      </div>
+
+      <!-- Featured Banner -->
+      <div class="featured-banner">
+        <div>
+          <span class="banner-badge">★ الأجهزة المميزة</span>
+          <h3 class="banner-title">iPhone 18 Pro Max</h3>
+          <p class="banner-spec">256GB • Apple</p>
+
+          <div class="banner-price-box">
+            <span class="label">القسط التقديري</span>
+            <span class="val">41.5 JD</span>
+            <span class="unit">/ شهرياً</span>
+          </div>
+
+          <div class="color-row">
+            <div class="color-label">اللون المختار: <strong id="hero-color-name">تيتانيوم كحلي</strong></div>
+            <div id="hero-swatches" class="swatches"></div>
+          </div>
+
+          <div class="banner-actions">
+            <button class="btn-gold" onclick="openCalcModal('iPhone 18 Pro Max', 1250, state.selectedColors['iphone-18-pm'])">احسب قسطك</button>
+            <button class="btn-outline" onclick="openOrderModal('iPhone 18 Pro Max', 1250, state.selectedColors['iphone-18-pm'])">اطلب الجهاز الآن</button>
+          </div>
+        </div>
+
+        <div id="hero-svg-box" class="banner-visual"></div>
+      </div>
+
+      <!-- 2x2 Features Grid -->
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+          </div>
+          <div>
+            <h3>تقديم إلكتروني</h3>
+            <p>أرسل طلبك خلال دقائق من هاتفك بدون أوراق معقدة</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
+          </div>
+          <div>
+            <h3>دفعة أولى اختيارية</h3>
+            <p>يمكنك البدء بدون دفعة أولى أو تخفيض القسط بدفعة اختيارية</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <div>
+            <h3>حتى 36 شهر</h3>
+            <p>خطط سداد مرنة من 6 شهور وحتى 36 شهراً تناسب ميزانيتك</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h3>متابعة عبر الموقع</h3>
+            <p>تابع حالة طلبك وتحدث مع الإدارة بأمان باستخدام رقم التتبع</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Devices Catalog (shows top 2 initially) -->
+      <div class="section-head">
+        <div>
+          <span class="kicker">أجهزة مميزة</span>
+          <h2>اكتشف الأجهزة المميزة</h2>
+        </div>
+        <div class="filter-bar" id="home-filter-bar">
+          <button class="filter-pill active" onclick="setBrandFilter('all')">الكل</button>
+          <button class="filter-pill" onclick="setBrandFilter('Apple')">Apple</button>
+          <button class="filter-pill" onclick="setBrandFilter('Samsung')">Samsung</button>
+        </div>
+      </div>
+
+      <div id="home-devices-grid" class="devices-grid"></div>
+
+      <div class="show-all-wrap">
+        <button id="toggle-all-btn" class="btn-outline" onclick="toggleShowAllDevices()">عرض جميع الأجهزة</button>
+      </div>
+
+      <!-- How it Works -->
+      <div class="section-head" style="margin-top: 48px;">
+        <div>
+          <span class="kicker">خطوات بسيطة</span>
+          <h2>كيف تعمل الخدمة؟</h2>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>اختر الجهاز</h3>
+          <p>تصفح أجهزة Apple و Samsung واختر اللون المناسب واحسب قسطك الشهري.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>أرسل الطلب</h3>
+          <p>عبئ بياناتك الأساسية واحصل فوراً على رقم تتبع خاص بطلبك (AM-XXXXXXXX).</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>تابع النتيجة</h3>
+          <p>استخدم رقم الهاتف ورقم التتبع لمعرفة حالة الطلب والتواصل الآمن معنا.</p>
+        </div>
+      </div>
+
+      <!-- Concise FAQ -->
+      <div id="faq-section" class="section-head" style="margin-top: 48px;">
+        <div>
+          <span class="kicker">أسئلة شائعة</span>
+          <h2>مختصر ومباشر</h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>كيف أبدأ؟</h3>
+          <p>اختر جهازك المفضل من القائمة، حدد اللون والدفعة الأولى والمدة المناسبة لك، ثم اضغط على "اطلب الجهاز" وأرسل بياناتك لتحصل على رقم تتبع فوري.</p>
+        </div>
+        <div class="faq-item">
+          <h3>هل الدفعة الأولى إجبارية؟</h3>
+          <p>لا، الدفعة الأولى اختيارية تماماً. يمكنك اختيار صفر دينار كدفعة أولى وتوزيع المبلغ على أقساط شهرية مريحة حتى 36 شهراً، أو دفع مبلغ مقدم لتقليل القسط الشهري.</p>
+        </div>
+        <div class="faq-item">
+          <h3>كيف أتابع طلبي؟</h3>
+          <p>توجه إلى تبويب "طلبك" في الأسفل، أدخل رقم الهاتف الذي قدمت به الطلب ورقم التتبع (AM-XXXXXXXX) لعرض الحالة والملاحظات أو الدخول للمحادثة الآمنة.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 2: DEVICES ================= -->
+    <section id="view-devices" class="view-section">
+      <div class="section-head" style="margin-top: 6px;">
+        <div>
+          <span class="kicker">الكتالوج الكامل</span>
+          <h2>جميع أجهزة Apple و Samsung</h2>
+        </div>
+        <div class="filter-bar" id="catalog-filter-bar">
+          <button class="filter-pill active" onclick="setBrandFilter('all')">الكل</button>
+          <button class="filter-pill" onclick="setBrandFilter('Apple')">Apple</button>
+          <button class="filter-pill" onclick="setBrandFilter('Samsung')">Samsung</button>
+        </div>
+      </div>
+      <div id="catalog-devices-grid" class="devices-grid"></div>
+    </section>
+
+    <!-- ================= VIEW 3: ORDER & TRACKING ================= -->
+    <section id="view-order" class="view-section">
+      <div class="panel">
+        <h2 class="panel-title">تتبع حالة طلبك</h2>
+        <p class="panel-sub">أدخل رقم الهاتف ورقم التتبع لعرض الحالة. للمتابعة الخاصة والمحادثة استخدم البريد الموثق.</p>
+
+        <form onsubmit="handleTrackOrder(event)" class="form-grid">
+          <div class="form-group">
+            <label for="track-phone">رقم الهاتف (نفس الرقم المستخدم في الطلب)</label>
+            <input id="track-phone" class="input" type="tel" required placeholder="07XXXXXXXX" dir="ltr" />
+          </div>
+          <div class="form-group">
+            <label for="track-code">رقم التتبع</label>
+            <input id="track-code" class="input" type="text" required placeholder="AM-XXXXXXXX" dir="ltr" />
+          </div>
+          <div class="form-group full" style="display:flex; flex-direction:row; flex-wrap:wrap; gap:10px; margin-top:4px;">
+            <button type="submit" class="btn-gold">عرض حالة الطلب</button>
+            <button type="button" class="btn-outline" onclick="openChatAuth()">الدخول إلى المحادثة الآمنة</button>
+          </div>
+        </form>
+
+        <div id="track-result" class="status-result hidden"></div>
+
+        <!-- Secure Chat Area (Verified via Email + 6-digit OTP) -->
+        <div id="chat-auth-box" class="hidden" style="margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border);">
+          <h3 style="font-size:1rem; font-weight:800; color:var(--gold-light); margin-bottom:8px;">التحقق من البريد الإلكتروني للمحادثة الآمنة</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>البريد الإلكتروني المسجل في الطلب</label>
+              <input id="otp-email" class="input" type="email" placeholder="example@email.com" dir="ltr" />
+            </div>
+            <div class="form-group" style="justify-content:flex-end;">
+              <button type="button" class="btn-emerald" onclick="sendOTPCode()">إرسال رمز التحقق (6 أرقام)</button>
+            </div>
+          </div>
+
+          <div id="otp-verify-row" class="hidden" style="margin-top:12px;">
+            <p id="otp-hint" style="font-size:0.82rem; color:var(--emerald); margin-bottom:8px; font-weight:700;"></p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <input id="otp-input" class="input" style="max-width:200px;" type="text" maxlength="6" placeholder="أدخل 6 أرقام" dir="ltr" />
+              <button type="button" class="btn-gold" onclick="verifyOTPCode()">تأكيد ودخول المحادثة</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="secure-chat-panel" class="hidden" style="margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border);">
+          <h3 style="font-size:1rem; font-weight:800; color:var(--emerald);">● المحادثة الآمنة الموثقة</h3>
+          <div id="client-chat-messages" class="chat-box"></div>
+          <form onsubmit="handleClientSendMessage(event)" style="display:flex; gap:8px;">
+            <input id="client-msg-input" class="input" type="text" required placeholder="اكتب رسالتك للإدارة..." />
+            <button type="submit" class="btn-gold">إرسال</button>
+          </form>
+        </div>
+
+        <!-- 3 Info Boxes -->
+        <div class="info-cards-grid">
+          <div class="info-box">
+            <h4>لا يوجد دفع مفاجئ</h4>
+            <p>جميع التفاصيل والأقساط الشهرية واضحة تماماً قبل اعتماد الطلب، ولا تُطلب أي دفعة دون موافقتك المسبقة.</p>
+          </div>
+          <div class="info-box">
+            <h4>الخطوة المطلوبة واضحة</h4>
+            <p>تظهر لك حالة طلبك بدقة في كل مرحلة مع ملاحظات فريق المراجعة لتعرف الخطوة القادمة بكل سهولة.</p>
+          </div>
+          <div class="info-box">
+            <h4>تحديثات عبر الموقع</h4>
+            <p id="site-announcement-text">أهلاً بكم في الأمين للأقساط! تتم مراجعة جميع الطلبات الجديدة خلال 24 ساعة عمل.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 4: ADMIN PORTAL ================= -->
+    <section id="view-admin" class="view-section">
+      <!-- Admin Login -->
+      <div id="admin-login-box" class="panel" style="max-width: 440px; margin: 24px auto; text-align: center;">
+        <h2 class="panel-title">بوابة المتابعة (الإدارة)</h2>
+        <p class="panel-sub">أدخل رمز الدخول للتحكم في الطلبات والأجهزة والمحادثات والتحديثات.</p>
+        <form onsubmit="handleAdminLogin(event)" style="display:flex; flex-direction:column; gap:12px;">
+          <input id="admin-pin-input" class="input" type="password" required placeholder="رمز الدخول (الافتراضي: 123456)" dir="ltr" style="text-align:center;" />
+          <button type="submit" class="btn-gold">دخول لوحة الإدارة</button>
+        </form>
+      </div>
+
+      <!-- Admin Dashboard -->
+      <div id="admin-dashboard" class="hidden">
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+            <div>
+              <h2 class="panel-title" style="margin:0;">لوحة إدارة الأمين للأقساط</h2>
+              <p style="font-size:0.8rem; color:var(--text-muted);">جميع التعديلات تُحفظ تلقائياً في localStorage</p>
+            </div>
+            <button class="btn-danger" onclick="logoutAdmin()">تسجيل خروج</button>
+          </div>
+
+          <div class="admin-tabs">
+            <button class="filter-pill active" id="atab-orders" onclick="switchAdminTab('orders')">الطلبات والمحادثات</button>
+            <button class="filter-pill" id="atab-devices" onclick="switchAdminTab('devices')">إدارة الأجهزة</button>
+            <button class="filter-pill" id="atab-settings" onclick="switchAdminTab('settings')">تحديثات الموقع</button>
+          </div>
+
+          <!-- Admin Orders Tab -->
+          <div id="admin-panel-orders"></div>
+
+          <!-- Admin Devices Tab -->
+          <div id="admin-panel-devices" class="hidden">
+            <form onsubmit="handleAdminAddDevice(event)" class="form-grid" style="margin-bottom:18px; padding-bottom:16px; border-bottom:1px solid var(--border);">
+              <div class="form-group">
+                <label>اسم الجهاز</label>
+                <input id="adm-dev-name" class="input" required placeholder="مثال: Galaxy S26 Edge" />
+              </div>
+              <div class="form-group">
+                <label>الشركة</label>
+                <select id="adm-dev-brand" class="input">
+                  <option value="Apple">Apple</option>
+                  <option value="Samsung">Samsung</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>السعة / المواصفات</label>
+                <input id="adm-dev-spec" class="input" required placeholder="مثال: 256GB" />
+              </div>
+              <div class="form-group">
+                <label>السعر الكلي (JD)</label>
+                <input id="adm-dev-price" class="input" type="number" required placeholder="مثال: 950" />
+              </div>
+              <div class="form-group full">
+                <label>الألوان المتاحة (الصيغة: اسم:#كود اللون، مفصولة بفاصلة)</label>
+                <input id="adm-dev-colors" class="input" placeholder="أسود:#18181B, فضي:#CBD5E1, كحلي:#1E3A8A" />
+              </div>
+              <div class="form-group full">
+                <button type="submit" class="btn-gold">➕ إضافة الجهاز للكتالوج</button>
+              </div>
+            </form>
+            <div id="admin-devices-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+
+          <!-- Admin Announcement Settings Tab -->
+          <div id="admin-panel-settings" class="hidden">
+            <form onsubmit="handleSaveAnnouncement(event)" style="display:flex; flex-direction:column; gap:12px;">
+              <label style="font-size:0.86rem; font-weight:800; color:var(--gold-light);">نص "تحديثات عبر الموقع" الظاهر في صفحة طلبك</label>
+              <textarea id="adm-announcement-input" class="input" rows="4" required></textarea>
+              <button type="submit" class="btn-emerald" style="align-self:flex-start;">حفظ التحديث</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div style="display:inline-flex; align-items:center; gap:10px; margin-bottom:8px;">
+        <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+          <rect width="48" height="48" rx="14" fill="#112240" stroke="#D4AF37" stroke-width="2"/>
+          <path d="M24 9L36 14.5V23.5C36 31.2 30.8 36.8 24 39.5C17.2 36.8 12 31.2 12 23.5V14.5L24 9Z" fill="#0B192C" stroke="#D4AF37" stroke-width="2"/>
+          <path d="M19 24.5L22.5 28L30 19.5" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <strong style="font-size:1.1rem;">الأمين للأقساط</strong>
+      </div>
+      <p style="font-size:0.84rem; color:var(--text-muted); max-width:520px; margin:0 auto;">
+        منصتك الموثوقة لاقتناء أحدث أجهزة Apple و Samsung بنظام أقساط مرنة وشفافة حتى 36 شهراً مع متابعة إلكترونية كاملة.
+      </p>
+
+      <div class="footer-links">
+        <button onclick="switchView('devices')">الأجهزة</button>
+        <button onclick="switchView('order')">تتبع الطلب</button>
+        <button onclick="scrollToSection('faq-section')">الأسئلة الشائعة</button>
+        <button onclick="openInfoModal('privacy')">الخصوصية</button>
+        <button onclick="openInfoModal('terms')">الشروط</button>
+      </div>
+
+      <div class="footer-copy">© 2026 الأمين للأقساط — جميع الحقوق محفوظة</div>
+      <div class="footer-note">التقديم لا يعني الموافقة النهائية</div>
+    </div>
+  </footer>
+
+  <!-- Bottom Fixed Navigation (4 Portals) -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="bnav-btn active" id="bnav-home" onclick="switchView('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+        <span>الرئيسية</span>
+      </button>
+      <button class="bnav-btn" id="bnav-devices" onclick="switchView('devices')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        <span>الأجهزة</span>
+      </button>
+      <button class="bnav-btn" id="bnav-order" onclick="switchView('order')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>طلبك</span>
+      </button>
+      <button class="bnav-btn" id="bnav-admin" onclick="switchView('admin')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3.5 9-7 10-3.5-1-7-5-7-10V6l7-4z"/></svg>
+        <span>المتابعة</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal: Installment Calculator -->
+  <div id="calc-modal" class="modal-overlay" onclick="closeModalOnBg(event, 'calc-modal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 style="font-size:1.15rem; font-weight:900;">حاسبة الأقساط</h3>
+          <p id="calc-dev-label" style="font-size:0.82rem; color:var(--gold-light); font-weight:700;"></p>
+        </div>
+        <button class="modal-close" onclick="closeModal('calc-modal')">✕</button>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>سعر الجهاز الكلي (JD)</label>
+        <input id="calc-price" class="input" type="number" min="50" oninput="updateCalc()" dir="ltr" />
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>الدفعة الأولى الاختيارية (JD)</label>
+        <input id="calc-down" class="input" type="number" min="0" value="0" oninput="updateCalc()" dir="ltr" />
+      </div>
+      <div class="form-group">
+        <label>مدة التقسيط (شهر)</label>
+        <select id="calc-months" class="input" onchange="updateCalc()">
+          <option value="6">6 شهور</option>
+          <option value="12">12 شهر</option>
+          <option value="18">18 شهر</option>
+          <option value="24">24 شهر</option>
+          <option value="36" selected>36 شهر</option>
+        </select>
+      </div>
+
+      <div class="calc-result-box">
+        <div style="font-size:0.8rem; color:var(--text-muted);">القسط الشهري التقديري</div>
+        <div id="calc-monthly-out" class="big">41.5 JD</div>
+        <div id="calc-summary-out" style="font-size:0.78rem; color:var(--text-soft);"></div>
+      </div>
+
+      <button class="btn-gold" style="width:100%;" onclick="orderFromCalc()">إكمال الطلب بهذا الحساب</button>
+    </div>
+  </div>
+
+  <!-- Modal: Submit Order -->
+  <div id="order-modal" class="modal-overlay" onclick="closeModalOnBg(event, 'order-modal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 style="font-size:1.15rem; font-weight:900;">تقديم طلب تقسيط</h3>
+          <p style="font-size:0.8rem; color:var(--text-muted);">ستحصل على رقم تتبع فوري بعد الإرسال</p>
+        </div>
+        <button class="modal-close" onclick="closeModal('order-modal')">✕</button>
+      </div>
+
+      <form id="order-form" onsubmit="handleSubmitOrder(event)" style="display:flex; flex-direction:column; gap:11px;">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>الجهاز</label>
+            <input id="ord-device" class="input" readonly dir="ltr" />
+          </div>
+          <div class="form-group">
+            <label>اللون المختار</label>
+            <input id="ord-color" class="input" readonly style="color:var(--gold-light);" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>الاسم الكامل</label>
+          <input id="ord-name" class="input" required placeholder="أدخل اسمك الكامل" />
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>رقم الهاتف</label>
+            <input id="ord-phone" class="input" type="tel" required placeholder="07XXXXXXXX" dir="ltr" />
+          </div>
+          <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <input id="ord-email" class="input" type="email" required placeholder="you@email.com" dir="ltr" />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>الدفعة الأولى (JD)</label>
+            <input id="ord-down" class="input" type="number" min="0" value="0" dir="ltr" />
+          </div>
+          <div class="form-group">
+            <label>المدة (شهر)</label>
+            <select id="ord-months" class="input">
+              <option value="12">12 شهر</option>
+              <option value="24">24 شهر</option>
+              <option value="36" selected>36 شهر</option>
+            </select>
+          </div>
+        </div>
+        <input type="hidden" id="ord-price" />
+        <button type="submit" class="btn-gold" style="margin-top:6px;">إرسال الطلب وإصدار رقم التتبع</button>
+      </form>
+
+      <div id="order-success" class="hidden" style="text-align:center; padding:12px 0;">
+        <div style="font-size:2.4rem; margin-bottom:6px;">✅</div>
+        <h4 style="color:var(--emerald); font-size:1.15rem; font-weight:900;">تم استلام طلبك بنجاح!</h4>
+        <p style="font-size:0.84rem; color:var(--text-soft); margin:8px 0;">احتفظ برقم التتبع التالي لمتابعة حالة الطلب:</p>
+        <div id="new-tracking-code" style="background:var(--bg-deep); border:1px solid var(--gold); color:var(--gold-light); font-size:1.35rem; font-weight:900; padding:12px; border-radius:12px; margin:10px 0; direction:ltr;"></div>
+        <button class="btn-gold" style="width:100%;" onclick="closeModal('order-modal'); switchView('order');">الذهاب لصفحة التتبع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Privacy & Terms -->
+  <div id="info-modal" class="modal-overlay" onclick="closeModalOnBg(event, 'info-modal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="info-modal-title" style="font-size:1.15rem; font-weight:900; color:var(--gold-light);"></h3>
+        <button class="modal-close" onclick="closeModal('info-modal')">✕</button>
+      </div>
+      <p id="info-modal-body" style="font-size:0.9rem; color:var(--text-soft); line-height:1.8;"></p>
+    </div>
+  </div>
+
+  <script>
+    // ========= Local Storage Keys =========
+    const STORAGE_KEYS = {
+      devices: 'alameen_devices_v3',
+      orders: 'alameen_orders_v3',
+      announcement: 'alameen_announcement_v3'
+    };
+
+    // ========= Default Devices Catalog (Apple & Samsung with Real Colors) =========
+    const DEFAULT_DEVICES = [
+      {
+        id: 'iphone-18-pm', brand: 'Apple', name: 'iPhone 18 Pro Max', spec: '256GB • Apple', price: 1250, monthly: 41.5, style: 'pro',
+        colors: [
+          { name: 'تيتانيوم كحلي', hex: '#1E3A5F', c2: '#0B192C', frame: '#93C5FD' },
+          { name: 'تيتانيوم أسود', hex: '#27272A', c2: '#09090B', frame: '#71717A' },
+          { name: 'تيتانيوم طبيعي', hex: '#8F8A82', c2: '#57534E', frame: '#D6D3D1' },
+          { name: 'تيتانيوم صحراوي', hex: '#BFA588', c2: '#7D664D', frame: '#E7D5C0' },
+          { name: 'أبيض تيتانيوم', hex: '#E5E7EB', c2: '#94A3B8', frame: '#FFFFFF' }
+        ]
+      },
+      {
+        id: 'galaxy-s26-u', brand: 'Samsung', name: 'Galaxy S26 Ultra', spec: '512GB • Samsung', price: 1180, monthly: 39.2, style: 'ultra',
+        colors: [
+          { name: 'أسود تيتانيوم', hex: '#1E293B', c2: '#090F1A', frame: '#64748B' },
+          { name: 'رمادي تيتانيوم', hex: '#64748B', c2: '#334155', frame: '#CBD5E1' },
+          { name: 'أزرق سماوي', hex: '#60A5FA', c2: '#1D4ED8', frame: '#BFDBFE' },
+          { name: 'بنفسجي تيتانيوم', hex: '#6D28D9', c2: '#3B0764', frame: '#C4B5FD' }
+        ]
+      },
+      {
+        id: 'iphone-18-p', brand: 'Apple', name: 'iPhone 18 Pro', spec: '256GB • Apple', price: 1120, monthly: 37.2, style: 'pro',
+        colors: [
+          { name: 'تيتانيوم كحلي', hex: '#1E3A5F', c2: '#0B192C', frame: '#93C5FD' },
+          { name: 'تيتانيوم أسود', hex: '#27272A', c2: '#09090B', frame: '#71717A' },
+          { name: 'تيتانيوم صحراوي', hex: '#BFA588', c2: '#7D664D', frame: '#E7D5C0' },
+          { name: 'أبيض تيتانيوم', hex: '#E5E7EB', c2: '#94A3B8', frame: '#FFFFFF' }
+        ]
+      },
+      {
+        id: 'galaxy-zfold-7', brand: 'Samsung', name: 'Galaxy Z Fold 7', spec: '512GB • Samsung', price: 1450, monthly: 48.1, style: 'fold',
+        colors: [
+          { name: 'أزرق كحلي', hex: '#1E3A5F', c2: '#0B192C', frame: '#93C5FD' },
+          { name: 'فضي شادو', hex: '#94A3B8', c2: '#475569', frame: '#E2E8F0' },
+          { name: 'وردي', hex: '#F472B6', c2: '#9D174D', frame: '#FBCFE8' },
+          { name: 'أسود كرافتد', hex: '#18181B', c2: '#09090B', frame: '#52525B' }
+        ]
+      },
+      {
+        id: 'iphone-17-pm', brand: 'Apple', name: 'iPhone 17 Pro Max', spec: '256GB • Apple', price: 1080, monthly: 35.8, style: 'pro',
+        colors: [
+          { name: 'تيتانيوم أسود', hex: '#27272A', c2: '#09090B', frame: '#71717A' },
+          { name: 'تيتانيوم أبيض', hex: '#E5E7EB', c2: '#94A3B8', frame: '#FFFFFF' },
+          { name: 'تيتانيوم طبيعي', hex: '#8F8A82', c2: '#57534E', frame: '#D6D3D1' },
+          { name: 'تيتانيوم أزرق', hex: '#2563EB', c2: '#1E3A8A', frame: '#93C5FD' }
+        ]
+      },
+      {
+        id: 'galaxy-s25-u', brand: 'Samsung', name: 'Galaxy S25 Ultra', spec: '256GB • Samsung', price: 980, monthly: 32.5, style: 'ultra',
+        colors: [
+          { name: 'أسود تيتانيوم', hex: '#18181B', c2: '#09090B', frame: '#52525B' },
+          { name: 'رمادي تيتانيوم', hex: '#71717A', c2: '#3F3F46', frame: '#D4D4D8' },
+          { name: 'أزرق تيتانيوم', hex: '#3B82F6', c2: '#1E3A8A', frame: '#93C5FD' },
+          { name: 'فضي تيتانيوم', hex: '#CBD5E1', c2: '#64748B', frame: '#F8FAFC' }
+        ]
+      },
+      {
+        id: 'iphone-17', brand: 'Apple', name: 'iPhone 17', spec: '128GB • Apple', price: 780, monthly: 25.9, style: 'base',
+        colors: [
+          { name: 'أخضر تيل', hex: '#0D9488', c2: '#115E59', frame: '#99F6E4' },
+          { name: 'أزرق بحري', hex: '#2563EB', c2: '#1E3A8A', frame: '#BFDBFE' },
+          { name: 'وردي', hex: '#F472B6', c2: '#BE185D', frame: '#FBCFE8' },
+          { name: 'أسود', hex: '#18181B', c2: '#09090B', frame: '#52525B' }
+        ]
+      },
+      {
+        id: 'iphone-16-pm', brand: 'Apple', name: 'iPhone 16 Pro Max', spec: '256GB • Apple', price: 920, monthly: 30.5, style: 'pro',
+        colors: [
+          { name: 'تيتانيوم صحراوي', hex: '#BFA588', c2: '#7D664D', frame: '#E7D5C0' },
+          { name: 'تيتانيوم طبيعي', hex: '#8F8A82', c2: '#57534E', frame: '#D6D3D1' },
+          { name: 'تيتانيوم أبيض', hex: '#E5E7EB', c2: '#94A3B8', frame: '#FFFFFF' },
+          { name: 'تيتانيوم أسود', hex: '#27272A', c2: '#09090B', frame: '#71717A' }
+        ]
+      },
+      {
+        id: 'iphone-16', brand: 'Apple', name: 'iPhone 16', spec: '128GB • Apple', price: 650, monthly: 21.5, style: 'base',
+        colors: [
+          { name: 'أزرق بحري', hex: '#1D4ED8', c2: '#1E3A8A', frame: '#BFDBFE' },
+          { name: 'أخضر تيل', hex: '#0D9488', c2: '#115E59', frame: '#99F6E4' },
+          { name: 'وردي', hex: '#EC4899', c2: '#9D174D', frame: '#FBCFE8' },
+          { name: 'أبيض', hex: '#F1F5F9', c2: '#94A3B8', frame: '#FFFFFF' },
+          { name: 'أسود', hex: '#18181B', c2: '#09090B', frame: '#52525B' }
+        ]
+      }
+    ];
+
+    // ========= App State =========
+    const state = {
+      devices: loadFromStorage(STORAGE_KEYS.devices, DEFAULT_DEVICES),
+      orders: loadFromStorage(STORAGE_KEYS.orders, []),
+      announcement: localStorage.getItem(STORAGE_KEYS.announcement) || 'أهلاً بكم في الأمين للأقساط! تمت إضافة أحدث أجهزة Apple و Samsung لعام 2026. جميع الطلبات تُراجع خلال 24 ساعة عمل.',
+      brandFilter: 'all',
+      showAllHome: false,
+      selectedColors: {},
+      calcCtx: { name: 'iPhone 18 Pro Max', price: 1250, color: 'تيتانيوم كحلي' },
+      trackedOrderCode: null,
+      generatedOTP: null,
+      adminAuthed: false
+    };
+
+    state.devices.forEach(d => {
+      if (d.colors && d.colors.length) state.selectedColors[d.id] = d.colors[0].name;
+    });
+
+    function loadFromStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.devices, JSON.stringify(state.devices));
+        localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(state.orders));
+        localStorage.setItem(STORAGE_KEYS.announcement, state.announcement);
+      } catch (e) {}
+    }
+
+    // ========= Color Helper =========
+    function darkenHex(hex, amt) {
+      try {
+        let h = hex.replace('#', '');
+        if (h.length === 3) h = h.split('').map(c => c + c).join('');
+        const num = parseInt(h, 16);
+        const r = Math.min(255, Math.max(0, (num >> 16) + amt));
+        const g = Math.min(255, Math.max(0, ((num >> 8) & 0xFF) + amt));
+        const b = Math.min(255, Math.max(0, (num & 0xFF) + amt));
+        return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+      } catch (e) {
+        return '#0B192C';
+      }
+    }
+
+    // ========= 3D SVG Phone Generator =========
+    function buildPhoneSVG(dev, colorObj) {
+      const uid = 'g' + Math.random().toString(36).slice(2, 8);
+      const c1 = (colorObj && colorObj.hex) || '#1E3A5F';
+      const c2 = (colorObj && colorObj.c2) || darkenHex(c1, -35);
+      const frame = (colorObj && colorObj.frame) || '#CBD5E1';
+
+      if (dev.style === 'fold') {
+        return `
+          <svg viewBox="0 0 180 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${c1}"/>
+                <stop offset="100%" stop-color="${c2}"/>
+              </linearGradient>
+            </defs>
+            <rect x="20" y="18" width="66" height="164" rx="12" fill="url(#${uid})" stroke="${frame}" stroke-width="3"/>
+            <rect x="90" y="18" width="70" height="164" rx="12" fill="url(#${uid})" stroke="${frame}" stroke-width="3"/>
+            <rect x="83" y="22" width="10" height="156" rx="4" fill="#0F172A" opacity="0.65"/>
+            <rect x="34" y="34" width="22" height="58" rx="11" fill="#090D16" stroke="${frame}" stroke-width="1.5"/>
+            <circle cx="45" cy="46" r="6" fill="#1E293B" stroke="#94A3B8" stroke-width="1"/>
+            <circle cx="45" cy="63" r="6" fill="#1E293B" stroke="#94A3B8" stroke-width="1"/>
+            <circle cx="45" cy="80" r="6" fill="#1E293B" stroke="#94A3B8" stroke-width="1"/>
+            <rect x="98" y="28" width="54" height="144" rx="8" fill="#0B192C" opacity="0.45"/>
+          </svg>
+        `;
+      }
+
+      if (dev.style === 'ultra') {
+        return `
+          <svg viewBox="0 0 160 210" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${c1}"/>
+                <stop offset="100%" stop-color="${c2}"/>
+              </linearGradient>
+            </defs>
+            <rect x="28" y="10" width="104" height="190" rx="12" fill="url(#${uid})" stroke="${frame}" stroke-width="4"/>
+            <rect x="36" y="18" width="88" height="174" rx="8" fill="#FFFFFF" opacity="0.06"/>
+            <circle cx="54" cy="42" r="10.5" fill="#070B14" stroke="${frame}" stroke-width="2"/>
+            <circle cx="54" cy="42" r="5" fill="#1E3A8A"/>
+            <circle cx="54" cy="70" r="10.5" fill="#070B14" stroke="${frame}" stroke-width="2"/>
+            <circle cx="54" cy="70" r="5" fill="#0F172A"/>
+            <circle cx="54" cy="98" r="10.5" fill="#070B14" stroke="${frame}" stroke-width="2"/>
+            <circle cx="54" cy="98" r="5" fill="#1E293B"/>
+            <circle cx="80" cy="56" r="6" fill="#070B14" stroke="${frame}" stroke-width="1.5"/>
+            <circle cx="80" cy="74" r="3.5" fill="#FEF08A"/>
+          </svg>
+        `;
+      }
+
+      if (dev.style === 'base') {
+        return `
+          <svg viewBox="0 0 160 210" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${c1}"/>
+                <stop offset="100%" stop-color="${c2}"/>
+              </linearGradient>
+            </defs>
+            <rect x="28" y="10" width="104" height="190" rx="26" fill="url(#${uid})" stroke="${frame}" stroke-width="4"/>
+            <rect x="42" y="26" width="28" height="58" rx="14" fill="#090D16" opacity="0.55" stroke="${frame}" stroke-width="1.5"/>
+            <circle cx="56" cy="41" r="9.5" fill="#070B14" stroke="#CBD5E1" stroke-width="1.6"/>
+            <circle cx="56" cy="41" r="4" fill="#1E3A8A"/>
+            <circle cx="56" cy="69" r="9.5" fill="#070B14" stroke="#CBD5E1" stroke-width="1.6"/>
+            <circle cx="56" cy="69" r="4" fill="#0F172A"/>
+            <circle cx="81" cy="55" r="3.5" fill="#FEF08A"/>
+          </svg>
+        `;
+      }
+
+      // Apple Pro / Pro Max style
+      return `
+        <svg viewBox="0 0 160 210" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${uid}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+          </defs>
+          <rect x="28" y="10" width="104" height="190" rx="26" fill="url(#${uid})" stroke="${frame}" stroke-width="4"/>
+          <rect x="38" y="22" width="54" height="58" rx="16" fill="#000000" opacity="0.28" stroke="${frame}" stroke-width="1.6"/>
+          <circle cx="53" cy="37" r="9.5" fill="#070B14" stroke="#CBD5E1" stroke-width="1.5"/>
+          <circle cx="53" cy="37" r="4.2" fill="#1D4ED8"/>
+          <circle cx="53" cy="65" r="9.5" fill="#070B14" stroke="#CBD5E1" stroke-width="1.5"/>
+          <circle cx="53" cy="65" r="4.2" fill="#0F172A"/>
+          <circle cx="77" cy="51" r="9.5" fill="#070B14" stroke="#CBD5E1" stroke-width="1.5"/>
+          <circle cx="77" cy="51" r="4.2" fill="#1E293B"/>
+          <circle cx="77" cy="31" r="3.2" fill="#FEF08A"/>
+          <circle cx="80" cy="116" r="9" fill="#FFFFFF" opacity="0.14"/>
+        </svg>
+      `;
+    }
+
+    // ========= Toast =========
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    // ========= Navigation & Drawer =========
+    function switchView(view) {
+      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+      document.getElementById('view-' + view).classList.add('active');
+      document.querySelectorAll('.bnav-btn').forEach(b => b.classList.remove('active'));
+      const btn = document.getElementById('bnav-' + view);
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (view === 'order') updateAnnouncementUI();
+      if (view === 'admin' && state.adminAuthed) renderAdminOrders();
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById('nav-drawer').classList.toggle('open', open);
+      document.getElementById('drawer-backdrop').classList.toggle('open', open);
+    }
+
+    function goFromDrawer(view) {
+      toggleDrawer(false);
+      switchView(view);
+    }
+
+    function scrollToSection(id) {
+      toggleDrawer(false);
+      switchView('home');
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    }
+
+    // ========= Modals =========
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeModalOnBg(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function openInfoModal(type) {
+      toggleDrawer(false);
+      const title = document.getElementById('info-modal-title');
+      const body = document.getElementById('info-modal-body');
+      if (type === 'privacy') {
+        title.textContent = 'سياسة الخصوصية';
+        body.textContent = 'نحن في الأمين للأقساط نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية ورقم هاتفك وبريدك الإلكتروني. تُستخدم البيانات فقط لمعالجة طلب التقسيط والتواصل معك حول حالة الطلب عبر رمز التحقق الآمن.';
+      } else {
+        title.textContent = 'الشروط والأحكام';
+        body.textContent = 'تقديم الطلب الإلكتروني عبر الموقع لا يعني الموافقة النهائية. تخضع جميع الطلبات للمراجعة والاعتماد وفقاً لسياسة الشركة، وتكون الأسعار والأقساط الشهرية المعروضة تقديرية لحين التأكيد النهائي.';
+      }
+      document.getElementById('info-modal').classList.add('open');
+    }
+
+    // ========= Render Hero & Devices =========
+    function renderHero() {
+      const heroDev = state.devices[0] || DEFAULT_DEVICES[0];
+      if (!state.selectedColors[heroDev.id]) state.selectedColors[heroDev.id] = heroDev.colors[0].name;
+      const activeName = state.selectedColors[heroDev.id];
+      const activeObj = heroDev.colors.find(c => c.name === activeName) || heroDev.colors[0];
+
+      document.getElementById('hero-color-name').textContent = activeName;
+      document.getElementById('hero-svg-box').innerHTML = buildPhoneSVG(heroDev, activeObj);
+      document.getElementById('hero-swatches').innerHTML = heroDev.colors.map(c => `
+        <button type="button" title="${c.name}" class="swatch-btn ${c.name === activeName ? 'active' : ''}"
+          style="background:${c.hex};" onclick="selectColor('${heroDev.id}', '${c.name}')"></button>
+      `).join('');
+    }
+
+    function selectColor(deviceId, colorName) {
+      state.selectedColors[deviceId] = colorName;
+      renderHero();
+      renderDevices();
+    }
+
+    function setBrandFilter(brand) {
+      state.brandFilter = brand;
+      document.querySelectorAll('#home-filter-bar .filter-pill, #catalog-filter-bar .filter-pill').forEach(btn => {
+        const isMatch = (brand === 'all' && btn.textContent === 'الكل') || btn.textContent === brand;
+        btn.classList.toggle('active', isMatch);
+      });
+      renderDevices();
+    }
+
+    function toggleShowAllDevices() {
+      state.showAllHome = !state.showAllHome;
+      document.getElementById('toggle-all-btn').textContent = state.showAllHome ? 'عرض أقل' : 'عرض جميع الأجهزة';
+      renderDevices();
+    }
+
+    function createCardHTML(dev) {
+      const colors = dev.colors && dev.colors.length ? dev.colors : [{ name: 'افتراضي', hex: '#1E3A5F', c2: '#0B192C', frame: '#CBD5E1' }];
+      if (!state.selectedColors[dev.id]) state.selectedColors[dev.id] = colors[0].name;
+      const activeName = state.selectedColors[dev.id];
+      const activeObj = colors.find(c => c.name === activeName) || colors[0];
+      const tagClass = dev.brand === 'Samsung' ? 'samsung' : 'apple';
+
+      return `
+        <article class="device-card">
+          <div class="device-top">
+            <div class="device-info">
+              <span class="brand-tag ${tagClass}">${dev.brand}</span>
+              <h3 class="device-name">${dev.name}</h3>
+              <p class="device-spec">${dev.spec}</p>
+              <div class="device-total">السعر الكلي: <span>${dev.price} JD</span></div>
+            </div>
+            <div class="device-img-box">
+              ${buildPhoneSVG(dev, activeObj)}
+            </div>
+          </div>
+
+          <div class="color-row" style="margin-bottom:0;">
+            <div class="color-label">اللون: <strong>${activeName}</strong></div>
+            <div class="swatches">
+              ${colors.map(c => `
+                <button type="button" title="${c.name}" class="swatch-btn ${c.name === activeName ? 'active' : ''}"
+                  style="background:${c.hex};" onclick="selectColor('${dev.id}', '${c.name}')"></button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="device-bottom">
+            <div class="monthly-wrap">
+              <span class="lbl">القسط التقديري</span>
+              <span class="amt">${dev.monthly} JD</span>
+            </div>
+            <div class="card-btns">
+              <button class="btn-outline" style="padding:7px 12px; font-size:0.78rem;" onclick="openCalcModal('${dev.name}', ${dev.price}, '${activeName}')">احسب</button>
+              <button class="btn-gold" style="padding:7px 12px; font-size:0.78rem;" onclick="openOrderModal('${dev.name}', ${dev.price}, '${activeName}')">اطلب الآن</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderDevices() {
+      const filtered = state.brandFilter === 'all'
+        ? state.devices
+        : state.devices.filter(d => d.brand === state.brandFilter);
+
+      const homeList = state.showAllHome ? filtered : filtered.slice(0, 2);
+      document.getElementById('home-devices-grid').innerHTML = homeList.map(createCardHTML).join('');
+      document.getElementById('catalog-devices-grid').innerHTML = filtered.map(createCardHTML).join('');
+    }
+
+    // ========= Installment Calculator =========
+    function openCalcModal(name, price, color) {
+      state.calcCtx = { name, price, color: color || '' };
+      document.getElementById('calc-dev-label').textContent = name + (color ? ` — اللون: ${color}` : '');
+      document.getElementById('calc-price').value = price;
+      document.getElementById('calc-down').value = 0;
+      document.getElementById('calc-months').value = 36;
+      updateCalc();
+      document.getElementById('calc-modal').classList.add('open');
+    }
+
+    function updateCalc() {
+      const price = Math.max(0, Number(document.getElementById('calc-price').value) || 0);
+      const down = Math.min(price, Math.max(0, Number(document.getElementById('calc-down').value) || 0));
+      const months = Number(document.getElementById('calc-months').value) || 36;
+      const financed = Math.max(0, price - down);
+      const rate = months <= 12 ? 1.07 : months <= 24 ? 1.13 : 1.195;
+      const totalWithPlan = financed * rate;
+      const monthly = totalWithPlan / months;
+      document.getElementById('calc-monthly-out').textContent = monthly.toFixed(1) + ' JD';
+      document.getElementById('calc-summary-out').textContent = `المبلغ الممول: ${financed.toFixed(0)} JD • الإجمالي على ${months} شهر`;
+    }
+
+    function orderFromCalc() {
+      const price = Number(document.getElementById('calc-price').value) || state.calcCtx.price;
+      const down = Number(document.getElementById('calc-down').value) || 0;
+      const months = document.getElementById('calc-months').value;
+      closeModal('calc-modal');
+      openOrderModal(state.calcCtx.name, price, state.calcCtx.color);
+      document.getElementById('ord-down').value = down;
+      document.getElementById('ord-months').value = months;
+    }
+
+    // ========= Submit Order =========
+    function openOrderModal(name, price, color) {
+      document.getElementById('ord-device').value = name;
+      document.getElementById('ord-color').value = color || 'افتراضي';
+      document.getElementById('ord-price').value = price;
+      document.getElementById('order-form').classList.remove('hidden');
+      document.getElementById('order-success').classList.add('hidden');
+      document.getElementById('order-modal').classList.add('open');
+    }
+
+    function handleSubmitOrder(e) {
+      e.preventDefault();
+      const price = Number(document.getElementById('ord-price').value) || 1000;
+      const down = Math.max(0, Number(document.getElementById('ord-down').value) || 0);
+      const months = Number(document.getElementById('ord-months').value) || 36;
+      const financed = Math.max(0, price - down);
+      const rate = months <= 12 ? 1.07 : months <= 24 ? 1.13 : 1.195;
+      const monthly = Number(((financed * rate) / months).toFixed(1));
+      const code = 'AM-' + Math.floor(10000000 + Math.random() * 89999999);
+
+      const newOrder = {
+        trackingCode: code,
+        device: document.getElementById('ord-device').value,
+        color: document.getElementById('ord-color').value,
+        customerName: document.getElementById('ord-name').value.trim(),
+        phone: document.getElementById('ord-phone').value.trim(),
+        email: document.getElementById('ord-email').value.trim().toLowerCase(),
+        downPayment: down,
+        months,
+        monthlyInstallment: monthly,
+        status: 'قيد المراجعة',
+        adminNote: 'تم استلام طلبك بنجاح، وسيتم مراجعته من قبل فريق الأمين للأقساط قريباً.',
+        messages: [],
+        createdAt: Date.now()
+      };
+
+      state.orders.unshift(newOrder);
+      saveData();
+
+      document.getElementById('order-form').classList.add('hidden');
+      document.getElementById('order-success').classList.remove('hidden');
+      document.getElementById('new-tracking-code').textContent = code;
+      document.getElementById('track-phone').value = newOrder.phone;
+      document.getElementById('track-code').value = code;
+      showToast('تم إنشاء طلبك وإصدار رقم التتبع');
+    }
+
+    // ========= Track Order & Secure Chat =========
+    function updateAnnouncementUI() {
+      document.getElementById('site-announcement-text').textContent = state.announcement;
+    }
+
+    function handleTrackOrder(e) {
+      e.preventDefault();
+      const phone = document.getElementById('track-phone').value.trim();
+      const code = document.getElementById('track-code').value.trim().toUpperCase();
+      const found = state.orders.find(o => o.phone === phone && o.trackingCode.toUpperCase() === code);
+      const box = document.getElementById('track-result');
+
+      if (!found) {
+        box.classList.remove('hidden');
+        box.style.borderColor = 'var(--danger)';
+        box.innerHTML = `<strong style="color:#FCA5A5;">لم يتم العثور على طلب مطابق.</strong><p style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">تأكد من إدخال نفس رقم الهاتف ورقم التتبع بشكل صحيح.</p>`;
+        state.trackedOrderCode = null;
+        return;
+      }
+
+      state.trackedOrderCode = found.trackingCode;
+      box.style.borderColor = 'var(--emerald)';
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">رقم التتبع: <strong style="color:var(--gold-light);" dir="ltr">${found.trackingCode}</strong></div>
+            <div style="font-size:1rem; font-weight:900;">${found.customerName}</div>
+          </div>
+          <span class="status-badge">${found.status}</span>
+        </div>
+        <div class="status-meta">
+          <div><span>الجهاز</span><strong dir="ltr">${found.device}</strong></div>
+          <div><span>اللون</span><strong style="color:var(--gold-light);">${found.color}</strong></div>
+          <div><span>القسط الشهري</span><strong style="color:var(--emerald);" dir="ltr">${found.monthlyInstallment} JD</strong></div>
+          <div><span>المدة</span><strong>${found.months} شهر</strong></div>
+        </div>
+        <div style="margin-top:12px; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,0.04); font-size:0.84rem;">
+          <strong style="color:var(--gold-light);">ملاحظة الإدارة:</strong> ${found.adminNote || 'لا توجد ملاحظات حالياً.'}
+        </div>
+      `;
+    }
+
+    function openChatAuth() {
+      if (!state.trackedOrderCode) {
+        showToast('يرجى عرض حالة الطلب أولاً باستخدام الهاتف ورقم التتبع');
+        return;
+      }
+      document.getElementById('chat-auth-box').classList.remove('hidden');
+    }
+
+    function sendOTPCode() {
+      const order = state.orders.find(o => o.trackingCode === state.trackedOrderCode);
+      const email = document.getElementById('otp-email').value.trim().toLowerCase();
+      if (!order || email !== order.email) {
+        showToast('البريد الإلكتروني غير مطابق للبريد المسجل في الطلب');
+        return;
+      }
+      state.generatedOTP = String(Math.floor(100000 + Math.random() * 899999));
+      document.getElementById('otp-verify-row').classList.remove('hidden');
+      document.getElementById('otp-hint').textContent = `تم إرسال رمز التحقق التجريبي لبريدك: ${state.generatedOTP}`;
+      showToast('تم إرسال رمز التحقق المكون من 6 أرقام');
+    }
+
+    function verifyOTPCode() {
+      const val = document.getElementById('otp-input').value.trim();
+      if (val !== state.generatedOTP) {
+        showToast('رمز التحقق غير صحيح');
+        return;
+      }
+      document.getElementById('chat-auth-box').classList.add('hidden');
+      document.getElementById('secure-chat-panel').classList.remove('hidden');
+      renderClientChat();
+      showToast('تم توثيق هويتك وفتح المحادثة الآمنة');
+    }
+
+    function renderClientChat() {
+      const order = state.orders.find(o => o.trackingCode === state.trackedOrderCode);
+      const box = document.getElementById('client-chat-messages');
+      if (!order) return;
+      if (!order.messages.length) {
+        box.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-size:0.82rem;">لا توجد رسائل بعد. ابدأ المحادثة الآن.</p>`;
+        return;
+      }
+      box.innerHTML = order.messages.map(m => `
+        <div class="msg ${m.sender === 'admin' ? 'admin' : 'client'}">
+          ${m.text}
+          <small>${m.sender === 'admin' ? 'الإدارة' : 'أنت'}</small>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function handleClientSendMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('client-msg-input');
+      const text = input.value.trim();
+      const order = state.orders.find(o => o.trackingCode === state.trackedOrderCode);
+      if (!text || !order) return;
+      order.messages.push({ sender: 'client', text, ts: Date.now() });
+      saveData();
+      input.value = '';
+      renderClientChat();
+    }
+
+    // ========= Admin Portal =========
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('admin-pin-input').value.trim();
+      if (pin !== '123456') {
+        showToast('رمز الدخول غير صحيح (الافتراضي: 123456)');
+        return;
+      }
+      state.adminAuthed = true;
+      document.getElementById('admin-login-box').classList.add('hidden');
+      document.getElementById('admin-dashboard').classList.remove('hidden');
+      document.getElementById('adm-announcement-input').value = state.announcement;
+      renderAdminOrders();
+      renderAdminDevices();
+      showToast('مرحباً بك في بوابة الإدارة');
+    }
+
+    function logoutAdmin() {
+      state.adminAuthed = false;
+      document.getElementById('admin-login-box').classList.remove('hidden');
+      document.getElementById('admin-dashboard').classList.add('hidden');
+      document.getElementById('admin-pin-input').value = '';
+    }
+
+    function switchAdminTab(tab) {
+      ['orders', 'devices', 'settings'].forEach(t => {
+        document.getElementById('atab-' + t).classList.toggle('active', t === tab);
+        document.getElementById('admin-panel-' + t).classList.toggle('hidden', t !== tab);
+      });
+    }
+
+    function renderAdminOrders() {
+      const wrap = document.getElementById('admin-panel-orders');
+      if (!state.orders.length) {
+        wrap.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:18px;">لا توجد طلبات مسجلة حتى الآن.</p>`;
+        return;
+      }
+      wrap.innerHTML = state.orders.map((o, idx) => `
+        <div class="admin-order-card">
+          <div class="admin-order-top">
+            <div>
+              <strong style="color:var(--gold-light);" dir="ltr">${o.trackingCode}</strong> — <strong>${o.customerName}</strong>
+              <div style="font-size:0.8rem; color:var(--text-muted);" dir="ltr">${o.phone} • ${o.email}</div>
+            </div>
+            <div style="text-align:left; font-size:0.82rem;">
+              <div dir="ltr">${o.device}</div>
+              <div style="color:var(--gold-light);">${o.color} — ${o.monthlyInstallment} JD / ${o.months}m</div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <select id="adm-st-${idx}" class="input">
+              <option ${o.status === 'قيد المراجعة' ? 'selected' : ''}>قيد المراجعة</option>
+              <option ${o.status === 'تمت الموافقة المبدئية' ? 'selected' : ''}>تمت الموافقة المبدئية</option>
+              <option ${o.status === 'مكتمل / جاهز للاستلام' ? 'selected' : ''}>مكتمل / جاهز للاستلام</option>
+              <option ${o.status === 'مرفوض' ? 'selected' : ''}>مرفوض</option>
+            </select>
+            <input id="adm-note-${idx}" class="input" value="${o.adminNote || ''}" placeholder="ملاحظة تظهر للعميل..." />
+          </div>
+          <button class="btn-emerald" style="align-self:flex-start; padding:7px 14px; font-size:0.8rem;" onclick="updateOrderStatus(${idx})">حفظ الحالة والملاحظة</button>
+
+          <div style="margin-top:6px; padding-top:10px; border-top:1px solid var(--border-soft);">
+            <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:6px;">رسائل المحادثة (${o.messages.length})</div>
+            <div style="display:flex; flex-direction:column; gap:4px; margin-bottom:8px;">
+              ${o.messages.slice(-3).map(m => `<div style="font-size:0.78rem; color:${m.sender === 'admin' ? 'var(--gold-light)' : 'var(--text-soft)'};">${m.sender === 'admin' ? 'أنت' : 'العميل'}: ${m.text}</div>`).join('')}
+            </div>
+            <div style="display:flex; gap:8px;">
+              <input id="adm-reply-${idx}" class="input" placeholder="اكتب رداً للعميل..." />
+              <button class="btn-gold" onclick="adminReply(${idx})">إرسال</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateOrderStatus(idx) {
+      state.orders[idx].status = document.getElementById('adm-st-' + idx).value;
+      state.orders[idx].adminNote = document.getElementById('adm-note-' + idx).value.trim();
+      saveData();
+      showToast('تم تحديث حالة الطلب بنجاح');
+    }
+
+    function adminReply(idx) {
+      const inp = document.getElementById('adm-reply-' + idx);
+      const text = inp.value.trim();
+      if (!text) return;
+      state.orders[idx].messages.push({ sender: 'admin', text, ts: Date.now() });
+      saveData();
+      inp.value = '';
+      renderAdminOrders();
+      showToast('تم إرسال الرد للعميل');
+    }
+
+    function renderAdminDevices() {
+      document.getElementById('admin-devices-list').innerHTML = state.devices.map((d, idx) => `
+        <div class="admin-dev-item">
+          <div>
+            <strong dir="ltr">${d.name}</strong> <span style="font-size:0.75rem; color:var(--gold-light);">(${d.brand})</span>
+            <div style="font-size:0.78rem; color:var(--text-muted);" dir="ltr">${d.price} JD • ${d.monthly} JD/mo</div>
+          </div>
+          <button class="btn-danger" onclick="deleteDevice(${idx})">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    function handleAdminAddDevice(e) {
+      e.preventDefault();
+      const name = document.getElementById('adm-dev-name').value.trim();
+      const brand = document.getElementById('adm-dev-brand').value;
+      const spec = document.getElementById('adm-dev-spec').value.trim() + ' • ' + brand;
+      const price = Number(document.getElementById('adm-dev-price').value);
+      const colorsRaw = document.getElementById('adm-dev-colors').value.trim();
+
+      let colors = colorsRaw.split(',').map(pair => {
+        const [n, h] = pair.split(':').map(s => s && s.trim());
+        return n && h ? { name: n, hex: h, c2: darkenHex(h, -30), frame: '#CBD5E1' } : null;
+      }).filter(Boolean);
+
+      if (!colors.length) {
+        colors = [
+          { name: 'أسود', hex: '#18181B', c2: '#09090B', frame: '#71717A' },
+          { name: 'فضي', hex: '#CBD5E1', c2: '#64748B', frame: '#F1F5F9' }
+        ];
+      }
+
+      const id = 'dev-' + Date.now();
+      const dev = {
+        id, brand, name, spec, price,
+        monthly: Number(((price * 1.195) / 36).toFixed(1)),
+        style: brand === 'Samsung' ? 'ultra' : 'pro',
+        colors
+      };
+      state.devices.unshift(dev);
+      state.selectedColors[id] = colors[0].name;
+      saveData();
+      e.target.reset();
+      renderHero();
+      renderDevices();
+      renderAdminDevices();
+      showToast('تم إضافة الجهاز الجديد مع ألوانه');
+    }
+
+    function deleteDevice(idx) {
+      if (state.devices.length <= 1) {
+        showToast('يجب إبقاء جهاز واحد على الأقل');
+        return;
+      }
+      state.devices.splice(idx, 1);
+      saveData();
+      renderHero();
+      renderDevices();
+      renderAdminDevices();
+      showToast('تم حذف الجهاز');
+    }
+
+    function handleSaveAnnouncement(e) {
+      e.preventDefault();
+      state.announcement = document.getElementById('adm-announcement-input').value.trim();
+      saveData();
+      updateAnnouncementUI();
+      showToast('تم تحديث نص الإعلان بنجاح');
+    }
+
+    // ========= Init =========
+    renderHero();
+    renderDevices();
+    updateAnnouncementUI();
+  </script>
+</body>
+</html>
